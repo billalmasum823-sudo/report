@@ -1,0 +1,32 @@
+if (time <= 0) {
+                    clearInterval(timer);
+                    el.style.color = '#ef4444';
+                }
+            }, 1000);
+        }
+
+        function showVerdict() {
+            document.getElementById('stage2').classList.add('hidden');
+            document.getElementById('stage3').classList.remove('hidden');
+            startCountdown();
+        }
+
+        function resetApp() {
+            document.getElementById('stage1').classList.remove('hidden');
+            document.getElementById('stage2').classList.add('hidden');
+            document.getElementById('stage3').classList.add('hidden');
+            document.getElementById('profile-url').value = '';
+        }
+
+        // Initialize
+        window.onload = () => {
+            createReasonCards();
+            
+            // Enter key support
+            document.getElementById('profile-url').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') startReporting();
+            });
+        };
+    </script>
+</body>
+</html>
